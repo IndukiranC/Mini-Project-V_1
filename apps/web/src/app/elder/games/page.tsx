@@ -3,8 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Sparkles, Brain, LayoutGrid, Target, Layers, Shuffle } from 'lucide-react';
-import { Card } from '@/components/design-system/Card';
+import { ArrowLeft, Brain, LayoutGrid, Target, Sparkles, Layers } from 'lucide-react';
 import { Disclaimer } from '@/components/design-system/Disclaimer';
 import { useApp } from '@/context/AppContext';
 
@@ -13,7 +12,7 @@ export default function GamesHubPage() {
   const router = useRouter();
 
   return (
-    <div className="flex-1 flex flex-col gap-6 max-w-4xl mx-auto w-full py-2">
+    <div className="flex-1 flex flex-col gap-6 max-w-5xl mx-auto w-full py-2">
       {/* Header */}
       <div className="flex items-center justify-between p-6 rounded-elder bg-white border-2 border-elder-border shadow-sm">
         <div className="flex items-center gap-4">
@@ -27,7 +26,7 @@ export default function GamesHubPage() {
           <div>
             <div className="flex items-center gap-2 text-elder-secondary font-bold text-xs uppercase tracking-wider">
               <Brain className="w-4 h-4" />
-              <span>Neuro-Play Games</span>
+              <span>Neuro-Play Cognitive Platform</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-elder-text mt-0.5">
               {t.games.title}
@@ -39,7 +38,7 @@ export default function GamesHubPage() {
         </div>
       </div>
 
-      {/* Game Selection Cards */}
+      {/* 4 Games Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Game 1: Pair Matching */}
         <Link
@@ -52,7 +51,7 @@ export default function GamesHubPage() {
                 <LayoutGrid className="w-9 h-9" />
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-300">
-                Memory
+                Episodic Memory
               </span>
             </div>
             <h2 className="text-xl font-bold text-elder-text">
@@ -91,6 +90,60 @@ export default function GamesHubPage() {
           </div>
 
           <div className="w-full py-3 px-4 rounded-xl bg-elder-secondary group-hover:bg-elder-secondaryHover text-white font-bold text-center text-sm shadow-sm">
+            {t.games.start_game}
+          </div>
+        </Link>
+
+        {/* Game 3: Sequence Recall */}
+        <Link
+          href="/elder/games/sequence"
+          className="group p-6 rounded-elder bg-white hover:bg-elder-card border-2 border-elder-border hover:border-elder-primary shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 select-none cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-700/40"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center text-3xl shadow-inner group-hover:scale-105 transition-transform">
+                <Sparkles className="w-9 h-9" />
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-900 border border-blue-300">
+                Working Memory Span
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-elder-text">
+              {t.games.sequence_title}
+            </h2>
+            <p className="text-sm text-elder-muted mt-1 leading-relaxed">
+              {t.games.sequence_desc}
+            </p>
+          </div>
+
+          <div className="w-full py-3 px-4 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-bold text-center text-sm shadow-sm">
+            {t.games.start_game}
+          </div>
+        </Link>
+
+        {/* Game 4: Category Sorting */}
+        <Link
+          href="/elder/games/sorting"
+          className="group p-6 rounded-elder bg-white hover:bg-elder-card border-2 border-elder-border hover:border-elder-primary shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4 select-none cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-700/40"
+        >
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <div className="w-16 h-16 rounded-2xl bg-teal-100 text-teal-900 flex items-center justify-center text-3xl shadow-inner group-hover:scale-105 transition-transform">
+                <Layers className="w-9 h-9" />
+              </div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-900 border border-teal-300">
+                Executive Function
+              </span>
+            </div>
+            <h2 className="text-xl font-bold text-elder-text">
+              {t.games.sorting_title}
+            </h2>
+            <p className="text-sm text-elder-muted mt-1 leading-relaxed">
+              {t.games.sorting_desc}
+            </p>
+          </div>
+
+          <div className="w-full py-3 px-4 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-center text-sm shadow-sm">
             {t.games.start_game}
           </div>
         </Link>

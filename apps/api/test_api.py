@@ -16,7 +16,7 @@ def test_health():
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "healthy"
-    assert data["service"] == "ps26003-api"
+    assert data["service"] in ["neuro-play-api", "ps26003-api"]
 
 def test_caregiver_login():
     response = client.post("/auth/caregiver/login", json={
@@ -67,3 +67,23 @@ def test_sessions_and_alerts():
     assert alerts_res.status_code == 200
     alerts = alerts_res.json()
     assert len(alerts) >= 1
+
+def test_ml_endpoints():
+    domains_res = client.get("/users/elder-borun-gogoi-001/domains")
+    assert domains_res.status_code == 200
+    domains_data = domains_res.json()
+    assert "domains" in domains_data
+    assert "memory" in domains_data["domains"]
+    assert "processing_speed" in domains_data["domains"]
+
+    baseline_res = client.get("/users/elder-borun-gogoi-001/baseline")
+    assert baseline_res.status_code == 200
+    baseline_data = baseline_res.json()
+    assert "expected_band" in baseline_data
+    assert "observed_points" in baseline_data
+    assert len(baseline_data["expected_band"]) == 14
+
+    recompute_res = client.post("/ml/recompute/elder-borun-gogoi-001")
+    assert recompute_res.status_code == 200
+    recompute_data = recompute_res.json()
+    assert recompute_data["status"] == "success"

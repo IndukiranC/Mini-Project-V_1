@@ -107,3 +107,86 @@ export async function getMemoryItems(elderId: string): Promise<MemoryItem[]> {
     return [];
   }
 }
+
+export interface DomainScoreItem {
+  score: number;
+  confidence: string;
+  label: string;
+}
+
+export interface UserDomainsResponse {
+  user_id: string;
+  domains: Record<string, DomainScoreItem>;
+}
+
+export interface BaselineBandPoint {
+  session: number;
+  expected: number;
+  lower: number;
+  upper: number;
+}
+
+export interface ObservedPoint {
+  session: number;
+  observed: number;
+}
+
+export interface UserBaselineResponse {
+  user_id: string;
+  domain: string;
+  unit: string;
+  expected_band: BaselineBandPoint[];
+  observed_points: ObservedPoint[];
+}
+
+export async function getUserDomains(userId: string): Promise<UserDomainsResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE}/users/${userId}/domains`);
+    if (!res.ok) return null;
+    return res.json();
+  } catch (e) {
+    console.warn('Network error fetching domains:', e);
+    return null;
+  }
+}
+
+export async function getUserBaseline(userId: string): Promise<UserBaselineResponse | null> {
+  try {
+    const res = await fetch(`${API_BASE}/users/${userId}/baseline`);
+    if (!res.ok) return null;
+    return res.json();
+  } catch (e) {
+    console.warn('Network error fetching baseline:', e);
+    return null;
+  }
+}
+
+export async function recomputeBaseline(userId: string): Promise<any> {
+  const res = await fetch(`${API_BASE}/ml/recompute/${userId}`, {
+    method: 'POST'
+  });
+  if (!res.ok) {
+    throw new Error('Failed to recompute personal baseline');
+  }
+  return res.json();
+}
+
+export async function createMemoryItem(payload: {
+  elder_id: string;
+  kind: string;
+  title: string;
+  body: string;
+  media_url?: string;
+  remind_at?: string;
+  approved_by?: string;
+}): Promise<MemoryItem> {
+  const res = await fetch(`${API_BASE}/memory`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    throw new Error('Failed to create memory item');
+  }
+  return res.json();
+}

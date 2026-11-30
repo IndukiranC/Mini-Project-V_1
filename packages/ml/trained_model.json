@@ -1,0 +1,40 @@
+{
+  "dataset_rows": 7140,
+  "columns": [
+    "user_id",
+    "archetype",
+    "session_t",
+    "observed_speed",
+    "change_point",
+    "is_simulated"
+  ],
+  "timestamp": "2026-11-30T22:13:30.483941",
+  "calibrated_priors": {
+    "processing_speed": {
+      "source_column": "observed_speed",
+      "asymptote": 632.73,
+      "gain": 29.8,
+      "rate": 0.28,
+      "noise_sd": 27.5
+    },
+    "attention": {
+      "asymptote": 0.9,
+      "gain": 0.12,
+      "rate": 0.3,
+      "noise_sd": 0.04
+    },
+    "executive_function": {
+      "asymptote": 0.82,
+      "gain": 0.18,
+      "rate": 0.22,
+      "noise_sd": 0.05
+    }
+  },
+  "quality_filter_trained": true,
+  "classification_metrics": null,
+  "feature_names": [
+    "session_t",
+    "observed_speed",
+    "change_point"
+  ]
+}

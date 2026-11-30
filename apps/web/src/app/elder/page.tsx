@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { Gamepad2, Users, CalendarHeart, Volume2, Sparkles, Brain } from 'lucide-react';
+import { Gamepad2, Users, CalendarHeart, Volume2, Sparkles, Brain, Compass } from 'lucide-react';
 import { IconTile } from '@/components/design-system/IconTile';
 import { Disclaimer } from '@/components/design-system/Disclaimer';
 import { useApp } from '@/context/AppContext';
@@ -67,7 +67,7 @@ export default function ElderHomePage() {
           icon={<Users className="w-10 h-10 md:w-12 md:h-12" />}
           accentColor="#C86D2C"
           onClick={() => {
-            router.push('/elder#people');
+            router.push('/elder/people');
           }}
           badge="Photos & Voices"
         />
@@ -79,9 +79,21 @@ export default function ElderHomePage() {
           icon={<CalendarHeart className="w-10 h-10 md:w-12 md:h-12" />}
           accentColor="#2B6CB0"
           onClick={() => {
-            router.push('/elder#day');
+            router.push('/elder/day');
           }}
           badge="Today"
+        />
+
+        {/* Tile 4: Cherished Places (Reminiscence) */}
+        <IconTile
+          title="Cherished Places (মোৰ ঠাইসমূহ)"
+          description="Peaceful reminiscence of ancestral tea gardens, Brahmaputra valley, and cultural heritage."
+          icon={<Compass className="w-10 h-10 md:w-12 md:h-12" />}
+          accentColor="#15803D"
+          onClick={() => {
+            router.push('/elder/places');
+          }}
+          badge="Memories"
         />
       </div>
 
