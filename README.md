@@ -1,4 +1,4 @@
-# SmritiSetu (স্মৃতি সেতু) - PS26003 Platform
+NEURO PLAY
 
 > **AI-Based Cognitive Gaming and Memory Assistance Platform for Elderly in the North Eastern Region**  
 > *Smart India Hackathon Problem Statement PS26003*
