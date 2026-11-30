@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#1B4D3E"/>
+  <circle cx="256" cy="225" r="115" fill="#F1F5E9" opacity="0.95"/>
+  <path d="M190 320 C215 240, 297 240, 322 320" stroke="#C86D2C" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M225 200 Q256 145 287 200 Q256 255 225 200" fill="#1B4D3E"/>
+  <circle cx="256" cy="180" r="10" fill="#C86D2C"/>
+  <text x="256" y="425" font-family="sans-serif" font-size="44" font-weight="bold" fill="#F8FAF5" text-anchor="middle">Neuro-Play</text>
+</svg>

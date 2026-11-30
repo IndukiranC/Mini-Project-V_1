@@ -1,0 +1,47 @@
+# Population priors for cognitive domains in elderly demographics
+# Informed by normative aging studies and baseline practice curves
+
+memory:
+  asymptote_mean: 0.82
+  asymptote_sd: 0.12
+  gain_mean: 0.15
+  gain_sd: 0.05
+  rate_mean: 0.28
+  rate_sd: 0.08
+  noise_sd: 0.07
+
+attention:
+  asymptote_mean: 2.85  # d-prime
+  asymptote_sd: 0.45
+  gain_mean: 0.35
+  gain_sd: 0.10
+  rate_mean: 0.25
+  rate_sd: 0.07
+  noise_sd: 0.20
+
+processing_speed:
+  asymptote_mean: 620.0 # ms median reaction time
+  asymptote_sd: 90.0
+  gain_mean: 110.0      # typical practice speedup in ms
+  gain_sd: 35.0
+  rate_mean: 0.32
+  rate_sd: 0.09
+  noise_sd: 40.0
+
+working_memory:
+  asymptote_mean: 5.2   # sequence span reached
+  asymptote_sd: 1.1
+  gain_mean: 0.9
+  gain_sd: 0.3
+  rate_mean: 0.22
+  rate_sd: 0.06
+  noise_sd: 0.5
+
+executive_function:
+  asymptote_mean: 0.88  # accuracy ratio under rule switch
+  asymptote_sd: 0.09
+  gain_mean: 0.12
+  gain_sd: 0.04
+  rate_mean: 0.24
+  rate_sd: 0.07
+  noise_sd: 0.06

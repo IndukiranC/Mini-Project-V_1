@@ -1,0 +1,96 @@
+{
+  "app": {
+    "title": "Neuro-Play",
+    "subtitle": "Cognitive Engagement & Memory Companion for North East India",
+    "offline_badge": "Offline Mode (Saved locally)",
+    "online_badge": "Synced"
+  },
+  "nav": {
+    "play": "Play Games",
+    "my_people": "My People",
+    "my_day": "My Day",
+    "caregiver": "Caregiver Portal",
+    "change_language": "Language",
+    "back": "Go Back",
+    "close": "Close",
+    "read_aloud": "Listen to this page",
+    "stop_audio": "Stop audio"
+  },
+  "disclaimer": {
+    "badge": "Non-Diagnostic Support Notice",
+    "text": "This platform provides cognitive exercises and longitudinal trend monitoring. It does NOT diagnose dementia, Alzheimer's, or any medical condition. Any persistent changes noted are simply worth discussing with a qualified doctor."
+  },
+  "language_select": {
+    "heading": "Choose Your Language",
+    "subheading": "Please select the language you are most comfortable with",
+    "en": "English",
+    "hi": "हिन्दी (Hindi)",
+    "as": "অসমীয়া (Assamese)",
+    "lus": "Mizo ṭawng (Mizo)"
+  },
+  "consent": {
+    "heading": "Your Privacy & Data Consent",
+    "subheading": "In alignment with the Digital Personal Data Protection Act 2023",
+    "point_1_title": "1. What We Record",
+    "point_1_desc": "We record touch response times and gentle game patterns to understand your personal day-to-day baseline.",
+    "point_2_title": "2. Memory Items & Photos",
+    "point_2_desc": "Family photographs and audio reminders are stored securely and only accessible by your designated caregiver.",
+    "point_3_title": "3. Your Control",
+    "point_3_desc": "You or your family can revoke consent, view stored data, or delete records at any time.",
+    "point_4_title": "4. No Medical Diagnosis",
+    "point_4_desc": "We never produce diagnostic labels. Our engine only notices when a routine changes over multiple weeks.",
+    "accept_button": "I Agree & Begin",
+    "decline_button": "Not Now",
+    "tts_script": "Welcome to Neuro-Play. This tablet companion offers enjoyable cultural games and gentle memory reminders for your family and day. Your data is stored safely on this tablet and shared only with your approved family caregiver. You can pause or stop at any time. Tap the large green button below to continue."
+  },
+  "elder_home": {
+    "greeting": "Namaste & Welcome",
+    "question": "What would you like to do right now?",
+    "tile_play_title": "Brain Games",
+    "tile_play_desc": "Relaxing, familiar games featuring flowers, tea gardens, and festivals.",
+    "tile_people_title": "My People",
+    "tile_people_desc": "See photos, stories, and warm voices of children, grandchildren, and friends.",
+    "tile_day_title": "My Day",
+    "tile_day_desc": "Today's schedule, gentle medication reminders, and peaceful thoughts."
+  },
+  "games": {
+    "title": "Neuro-Play Cognitive Games",
+    "subtitle": "Relaxing, familiar brain exercises with North Eastern heritage.",
+    "pairs_title": "Pair Matching",
+    "pairs_desc": "Flip cards to match local cultural treasures (tea leaves, Bihu dhol, Puanchei).",
+    "gonogo_title": "Target Tap",
+    "gonogo_desc": "Tap when you see the fresh tea leaf; pause when you see a stone.",
+    "pause_save": "Pause & Save",
+    "matches_found": "Pairs matched",
+    "well_done_game": "Wonderful job! Every play strengthens mind and spirit.",
+    "start_game": "Begin Playing",
+    "instruction_pairs": "Tap any card to turn it over, then find its twin. Take all the time you need!",
+    "instruction_gonogo": "When the green tea leaf appears, tap the big button! When a stone appears, relax without tapping.",
+    "tap_now": "TAP NOW!",
+    "wait": "Wait quietly...",
+    "back_to_home": "Back to Home",
+    "level": "Level"
+  },
+  "caregiver": {
+    "login_title": "Caregiver Portal Sign In",
+    "login_desc": "Access trend insights, manage memory cards, and review alerts.",
+    "phone_email_label": "Mobile Number or Email",
+    "pin_label": "4-Digit Access PIN",
+    "pair_label": "Family Pairing Code (for elder tablet)",
+    "sign_in_btn": "Sign In to Dashboard",
+    "pair_btn": "Pair Elder Device",
+    "dashboard_title": "Family Caregiver Dashboard",
+    "elder_status": "Elder Overview",
+    "active_alerts": "Recent Observations",
+    "no_alerts": "No unusual changes. Daily activities are consistent with personal baseline.",
+    "disclaimer_banner": "Support and monitoring only. Not a medical diagnosis.",
+    "view_trends": "View Cognitive Trends",
+    "manage_memory": "Manage Memory Cards",
+    "export_summary": "Weekly Family Summary"
+  },
+  "feedback": {
+    "well_done": "Wonderful effort!",
+    "warm_message": "Taking time to play is wonderful for your mind and spirit.",
+    "continue_btn": "Next"
+  }
+}

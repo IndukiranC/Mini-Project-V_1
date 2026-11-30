@@ -1,0 +1,96 @@
+{
+  "app": {
+    "title": "Neuro-Play",
+    "subtitle": "North East India-a upa lamte tana hriatrengna leh rilru chawhphurna tanpuitu",
+    "offline_badge": "Offline Mode (Hmun hrangah him takin a awm)",
+    "online_badge": "Thlunzawm a ni e"
+  },
+  "nav": {
+    "play": "Infiamna Khelh",
+    "my_people": "Ka Chhungte",
+    "my_day": "Vawiin Ni",
+    "caregiver": "Enkawltu Portal",
+    "change_language": "Ṭawng Thlakna",
+    "back": "Kirlêp",
+    "close": "Khar rawh",
+    "read_aloud": "He phêk hi ngaithla rawh",
+    "stop_audio": "Aw tihtawpna"
+  },
+  "disclaimer": {
+    "badge": "Damdawi lam Thutlukna a ni lo",
+    "text": "He hmanraw hian rilru chawhphurna leh nikhua lo danglam theite chhui zui chauh a ti a ni. Dementia emaw natna dang reng reng a nemnghet lo. Danglamna thleng reng a awm chuan doctor rawn tur a ni."
+  },
+  "language_select": {
+    "heading": "I Ṭawng Hman Duh Thlang Rawh",
+    "subheading": "I hriatthiam awlsam ber tur ṭawng thlang rawh le",
+    "en": "English",
+    "hi": "हिन्दी (Hindi)",
+    "as": "অসমীয়া (Assamese)",
+    "lus": "Mizo ṭawng (Mizo)"
+  },
+  "consent": {
+    "heading": "I Mimal Himna Leh Phalna",
+    "subheading": "Digital Personal Data Protection Act 2023 nena inmilin",
+    "point_1_title": "1. Kan Vawnte",
+    "point_1_desc": "I nitin nungchang leh kut khawih zung zung theih dan chauh kan vawng a ni.",
+    "point_2_title": "2. Chhungkaw Thlalak leh Thute",
+    "point_2_desc": "I chhungkaw thlalak leh aw ri dah khawmte chu he tablet chhungah hian a him em em a ni.",
+    "point_3_title": "3. I Thu a ni",
+    "point_3_desc": "Engtik lai pawhin i duh loh chuan hetiang hi i titawp thei a ni.",
+    "point_4_title": "4. Natna Hmuhchhuahna a ni lo",
+    "point_4_desc": "Doctor hnen thlen tur atana tul thil chauh kan en a ni.",
+    "accept_button": "Ka Hrethiam e, Kal Zel Rawh",
+    "decline_button": "Tunah Rih lo",
+    "tts_script": "Neuro-Play-ah kan lo lawm a che. He hmanraw hian i rilru tiharh turin infiamna nuam tak tak leh i chhungte thlalak a entir dawn che a ni. Hma lam pan zel turin a hring lian tak hi hmet rawh le."
+  },
+  "elder_home": {
+    "greeting": "Chibai, kan lo lawm a che",
+    "question": "Vawiin hian eng nge i tih duh ang le?",
+    "tile_play_title": "Rilru Infiamna",
+    "tile_play_desc": "Puanchei, thingpui huan, leh kut ropui thlalak mawi tak takte.",
+    "tile_people_title": "Ka Chhungte",
+    "tile_people_desc": "Tu leh fa, chhungkhat lainate thlalak leh aw hriat turte.",
+    "tile_day_title": "Vawiin Ni",
+    "tile_day_desc": "Nitin hunbi, damdawi ei hun hriattirna leh chawlh hahdamna."
+  },
+  "games": {
+    "title": "Neuro-Play Rilru Infiamna",
+    "subtitle": "Thingpui huan, Puanchei leh kut ropui thlalak hmanga infiamna.",
+    "pairs_title": "Inmil Zawng (Pairs)",
+    "pairs_desc": "Thlalak inang zawng chhuak rawh le.",
+    "gonogo_title": "Hmeh Zung Zung (Target Tap)",
+    "gonogo_desc": "Thingpui hnah a lo lanin hmet la, lung a lo lanin nghak rawh.",
+    "pause_save": "Chawl rih & Vawng rawh",
+    "matches_found": "Inmil hmuhte",
+    "well_done_game": "I ti tha lutuk e! Infiamna hian rilru a tiharh thin a ni.",
+    "start_game": "Infiam tan rawh le",
+    "instruction_pairs": "Thlalak hi hmet la, a kawppui zawng rawh. Hmanhmawh miah suh aw!",
+    "instruction_gonogo": "Thingpui hnah a lo chhuah veleh hmet la, lung a lo chhuahin lo nghak rih rawh.",
+    "tap_now": "HMET RAWH LE!",
+    "wait": "Lo nghak rih rawh...",
+    "back_to_home": "Haw lehna",
+    "level": "Level"
+  },
+  "caregiver": {
+    "login_title": "Enkawltu Luhna",
+    "login_desc": "Dinhmun enfiahna, hriatrengna thlalak siamremna leh hriattirnate.",
+    "phone_email_label": "Phone Number emaw Email",
+    "pin_label": "4-Digit PIN",
+    "pair_label": "Chhungkaw Pairing Code",
+    "sign_in_btn": "Lut Rawh",
+    "pair_btn": "Tablet Thlunzawmna",
+    "dashboard_title": "Chhungkaw Enkawltu Dashboard",
+    "elder_status": "Upa Lam Dinhmun",
+    "active_alerts": "Enchhin Hriattirnate",
+    "no_alerts": "Danglamna hlauhawm a awm lo. Nitin khawsak dan a pangngai e.",
+    "disclaimer_banner": "Enzui leh tanpui chauh a ni. Damdawi lam hmuhchhuahna a ni lo.",
+    "view_trends": "Rilru Dinhmun Danglam Dan Enna",
+    "manage_memory": "Hriatrengna Thlalak Enkawlna",
+    "export_summary": "Kar Tin Chhungkaw Report"
+  },
+  "feedback": {
+    "well_done": "I ti ṭha hle mai!",
+    "warm_message": "Hetianga i hun hman hi i taksa leh thlarau tan a hrisel em em a ni.",
+    "continue_btn": "Kal zel rawh"
+  }
+}

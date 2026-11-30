@@ -1,0 +1,74 @@
+[
+  {
+    "category": "festivals",
+    "region": "Assam",
+    "items": [
+      {
+        "id": "bihu",
+        "name_en": "Rongali Bihu",
+        "name_as": "ৰঙালী বিহু",
+        "name_hi": "रोंगाली बिहू",
+        "name_lus": "Bihu Kut",
+        "description": "Spring harvest festival celebrated with dance, dhol, and traditional pitha.",
+        "icon": "Sun"
+      },
+      {
+        "id": "chapchar_kut",
+        "name_en": "Chapchar Kut",
+        "name_as": "চাপচাৰ কুট",
+        "name_hi": "चापचार कुट",
+        "name_lus": "Chapchar Kût",
+        "description": "Joyous spring celebration in Mizoram with Cheraw bamboo dance.",
+        "icon": "Music"
+      }
+    ]
+  },
+  {
+    "category": "textiles_crafts",
+    "region": "North East",
+    "items": [
+      {
+        "id": "gamosa",
+        "name_en": "Assamese Gamosa",
+        "name_as": "অসমীয়া গামোচা",
+        "name_hi": "असमिया गमोसा",
+        "name_lus": "Gamosa puan",
+        "description": "Traditional woven red and white cloth representing respect and love.",
+        "icon": "Heart"
+      },
+      {
+        "id": "puanchei",
+        "name_en": "Mizo Puanchei",
+        "name_as": "মিজো পুৱানচেই",
+        "name_hi": "मिज़ो पुवानचेई",
+        "name_lus": "Puanchei mawi",
+        "description": "Vibrant traditional wrap celebrated across Mizo cultural festivities.",
+        "icon": "Sparkles"
+      }
+    ]
+  },
+  {
+    "category": "nature_tea",
+    "region": "Assam",
+    "items": [
+      {
+        "id": "tea_garden",
+        "name_en": "Tea Garden Harvest",
+        "name_as": "চাহ বাগিচাৰ দুটি পাত এটি কুঁহি",
+        "name_hi": "चाय बागान",
+        "name_lus": "Thingpui Huan",
+        "description": "Lush green tea estates famous worldwide for CTC and orthodox brews.",
+        "icon": "Coffee"
+      },
+      {
+        "id": "kaziranga",
+        "name_en": "Kaziranga National Park",
+        "name_as": "কাজিৰঙা ৰাষ্ট্ৰীয় উদ্যান",
+        "name_hi": "काजीरंगा राष्ट्रीय उद्यान",
+        "name_lus": "Kaziranga Ramngaw",
+        "description": "Home to the revered one-horned rhinoceros and pristine grasslands.",
+        "icon": "Trees"
+      }
+    ]
+  }
+]

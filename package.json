@@ -1,0 +1,29 @@
+{
+  "name": "ps26003-cognitive-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Based Cognitive Gaming and Memory Assistance Platform for Elderly in North Eastern Region",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:web": "npm --workspace=apps/web run build",
+    "start:web": "npm --workspace=apps/web run start",
+    "lint:web": "npm --workspace=apps/web run lint",
+    "dev:api": "powershell -Command \".\\.venv\\Scripts\\uvicorn apps.api.main:app --reload --port 8000\"",
+    "seed:api": "powershell -Command \".\\.venv\\Scripts\\python -m apps.api.seed\"",
+    "test:api": "powershell -Command \".\\.venv\\Scripts\\pytest apps/api\""
+  },
+  "keywords": [
+    "cognitive-health",
+    "elderly-care",
+    "pwa",
+    "fastapi",
+    "nextjs",
+    "offline-first"
+  ],
+  "author": "PS26003 Team",
+  "license": "UNLICENSED"
+}
