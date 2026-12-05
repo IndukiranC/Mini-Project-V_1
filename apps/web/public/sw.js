@@ -1,14 +1,19 @@
 // Service Worker for Neuro-Play Offline-First PWA
-const CACHE_NAME = 'neuro-play-cache-v1';
+const CACHE_NAME = 'neuro-play-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
-  '/language',
-  '/consent',
-  '/elder',
-  '/elder/games',
-  '/elder/games/pairs',
-  '/elder/games/gonogo',
-  '/offline',
+  '/language/',
+  '/consent/',
+  '/elder/',
+  '/elder/games/',
+  '/elder/games/pairs/',
+  '/elder/games/gonogo/',
+  '/elder/games/sequence/',
+  '/elder/games/sorting/',
+  '/elder/people/',
+  '/elder/places/',
+  '/elder/day/',
+  '/offline/',
   '/manifest.json',
   '/icons/icon-192.svg',
   '/icons/icon-512.svg'
@@ -16,8 +21,10 @@ const PRECACHE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS);
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.allSettled(
+        PRECACHE_ASSETS.map((url) => cache.add(url).catch(() => null))
+      );
     })
   );
   self.skipWaiting();
@@ -54,7 +61,7 @@ self.addEventListener('fetch', (event) => {
 
       return fetch(event.request).catch(() => {
         if (event.request.mode === 'navigate') {
-          return caches.match('/offline') || caches.match('/elder');
+          return caches.match('/offline/') || caches.match('/elder/') || caches.match('/');
         }
       });
     })

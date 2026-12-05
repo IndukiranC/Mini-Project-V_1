@@ -1,12 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { MapPin, Volume2, ArrowLeft, Trees, Compass } from 'lucide-react';
 import { Card } from '@/components/design-system/Card';
 import { Disclaimer } from '@/components/design-system/Disclaimer';
 import { useApp } from '@/context/AppContext';
 import { speakText } from '@/lib/speech';
+import { getMemoryItems, MemoryItem } from '@/lib/api';
 
 const PLACES = [
   {
@@ -37,6 +38,25 @@ const PLACES = [
 
 export default function MyPlacesPage() {
   const { t, language } = useApp();
+  const [places, setPlaces] = useState(PLACES);
+
+  useEffect(() => {
+    getMemoryItems('elder-borun-gogoi-001').then((items: MemoryItem[]) => {
+      const customPlaces = items
+        .filter((item) => item.kind === 'place')
+        .map((item, idx) => ({
+          id: item.id || `custom-place-${idx}`,
+          name: item.title,
+          region: 'Family Cherished Place',
+          body: item.body,
+          audioText: `${item.title}. ${item.body}`,
+          iconColor: '#1B4D3E',
+        }));
+      if (customPlaces.length > 0) {
+        setPlaces([...customPlaces, ...PLACES]);
+      }
+    });
+  }, []);
 
   const handleSpeak = (text: string) => {
     speakText(text, language);
@@ -71,7 +91,7 @@ export default function MyPlacesPage() {
 
       {/* Places Cards */}
       <div className="flex flex-col gap-5">
-        {PLACES.map((place) => (
+        {places.map((place) => (
           <Card key={place.id} variant="surface" className="flex flex-col sm:flex-row items-start gap-5">
             <div
               className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl font-bold flex-shrink-0 border-2 border-elder-border shadow-inner bg-emerald-50"

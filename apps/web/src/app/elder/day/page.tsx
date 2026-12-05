@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { CalendarHeart, Volume2, ArrowLeft, CheckCircle2, Circle, Clock, Sparkles } from 'lucide-react';
 import { Card } from '@/components/design-system/Card';
 import { Disclaimer } from '@/components/design-system/Disclaimer';
 import { useApp } from '@/context/AppContext';
 import { speakText } from '@/lib/speech';
+import { getMemoryItems, MemoryItem } from '@/lib/api';
 
 interface DayTask {
   id: string;
@@ -63,6 +64,24 @@ const INITIAL_TASKS: DayTask[] = [
 export default function MyDayPage() {
   const { t, language } = useApp();
   const [tasks, setTasks] = useState<DayTask[]>(INITIAL_TASKS);
+
+  useEffect(() => {
+    getMemoryItems('elder-borun-gogoi-001').then((items: MemoryItem[]) => {
+      const customTasks = items
+        .filter((item) => item.kind === 'task' || item.kind === 'event')
+        .map((item, idx) => ({
+          id: item.id || `custom-task-${idx}`,
+          time: item.remind_at || 'Today',
+          title: item.title,
+          subtitle: item.body,
+          voiceText: `${item.title}. ${item.body}`,
+          done: false,
+        }));
+      if (customTasks.length > 0) {
+        setTasks([...customTasks, ...INITIAL_TASKS]);
+      }
+    });
+  }, []);
 
   const toggleTask = (taskId: string) => {
     setTasks((prev) =>

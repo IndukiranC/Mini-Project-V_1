@@ -1,6 +1,14 @@
 import { db, LocalSession, LocalGameRun, LocalTrial, SyncQueueItem } from './db';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const CONFIGURED_API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_BASE = CONFIGURED_API_URL || 'http://localhost:8000';
+
+function shouldAttemptRemoteSync(): boolean {
+  if (CONFIGURED_API_URL) return true;
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  return host === 'localhost' || host === '127.0.0.1';
+}
 
 function generateUUID(): string {
   if (typeof crypto !== 'undefined' && crypto.randomUUID) {
@@ -166,6 +174,9 @@ export class TelemetryRecorder {
   public async attemptSync(): Promise<void> {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       return; // Offline; queue remains safe
+    }
+    if (!shouldAttemptRemoteSync()) {
+      return; // Standalone static / Netlify mode: data safely persisted in IndexedDB
     }
 
     try {

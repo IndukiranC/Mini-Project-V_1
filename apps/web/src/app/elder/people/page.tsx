@@ -44,6 +44,29 @@ export default function MyPeoplePage() {
   const [people, setPeople] = useState(DEFAULT_PEOPLE);
   const [activeQuestion, setActiveQuestion] = useState<string | null>(null);
 
+  useEffect(() => {
+    getMemoryItems('elder-borun-gogoi-001').then((items: MemoryItem[]) => {
+      const customPeople = items
+        .filter((item) => item.kind === 'person')
+        .map((item, idx) => ({
+          id: item.id || `custom-person-${idx}`,
+          name: item.title,
+          relationship: 'Family / Loved One',
+          body: item.body,
+          voiceText: `${item.title}. ${item.body}`,
+          avatarBg: '#E8F5E9',
+          badge: 'Family Note',
+        }));
+      if (customPeople.length > 0) {
+        const existingTitles = new Set(DEFAULT_PEOPLE.map((p) => p.name.toLowerCase()));
+        const uniqueCustom = customPeople.filter(
+          (cp) => !existingTitles.has(cp.name.toLowerCase())
+        );
+        setPeople([...uniqueCustom, ...DEFAULT_PEOPLE]);
+      }
+    });
+  }, []);
+
   const handleSpeak = (text: string) => {
     speakText(text, language);
   };

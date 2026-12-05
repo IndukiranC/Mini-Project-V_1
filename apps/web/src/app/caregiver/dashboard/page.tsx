@@ -191,7 +191,9 @@ _Note: Neuro-Play provides cognitive exercises and personal longitudinal trend m
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-elder bg-white border-2 border-elder-border">
           <div className="text-xs text-elder-muted font-semibold">Total Sessions</div>
-          <div className="text-2xl font-black text-elder-text mt-1">14</div>
+          <div className="text-2xl font-black text-elder-text mt-1">
+            {domains?.total_sessions || baseline?.observed_points?.length || 14}
+          </div>
           <div className="text-xs text-emerald-700 font-bold mt-1">100% daily adherence</div>
         </div>
 
@@ -267,49 +269,63 @@ _Note: Neuro-Play provides cognitive exercises and personal longitudinal trend m
             <text x="40" y="165" textAnchor="end" className="text-[10px] fill-gray-400 font-mono">550ms</text>
             <text x="40" y="215" textAnchor="end" className="text-[10px] fill-gray-400 font-mono">450ms</text>
 
-            {/* X axis labels (Sessions 1-14) */}
-            {Array.from({ length: 14 }).map((_, idx) => {
-              const x = 70 + idx * 45;
-              return (
-                <text key={idx} x={x} y="235" textAnchor="middle" className="text-[10px] fill-gray-500 font-bold">
-                  S{idx + 1}
-                </text>
-              );
-            })}
+            {/* X axis labels */}
+            {(() => {
+              const count = baseline?.expected_band?.length || 14;
+              const xStep = count > 1 ? 590 / (count - 1) : 45;
+              return Array.from({ length: count }).map((_, idx) => {
+                const x = 70 + idx * xStep;
+                return (
+                  <text key={idx} x={x} y="235" textAnchor="middle" className="text-[10px] fill-gray-500 font-bold">
+                    S{idx + 1}
+                  </text>
+                );
+              });
+            })()}
 
             {/* Confidence Band (Shaded) */}
-            {baseline?.expected_band && (
-              <polygon
-                points={
-                  baseline.expected_band
-                    .map((pt, i) => `${70 + i * 45},${240 - ((pt.upper - 400) / 400) * 200}`)
-                    .join(' ') +
-                  ' ' +
-                  [...baseline.expected_band]
-                    .reverse()
-                    .map((pt, i) => `${70 + (13 - i) * 45},${240 - ((pt.lower - 400) / 400) * 200}`)
-                    .join(' ')
-                }
-                fill="url(#bandGrad)"
-              />
-            )}
+            {baseline?.expected_band && (() => {
+              const count = baseline.expected_band.length;
+              const xStep = count > 1 ? 590 / (count - 1) : 45;
+              return (
+                <polygon
+                  points={
+                    baseline.expected_band
+                      .map((pt, i) => `${70 + i * xStep},${240 - ((pt.upper - 400) / 400) * 200}`)
+                      .join(' ') +
+                    ' ' +
+                    [...baseline.expected_band]
+                      .reverse()
+                      .map((pt, i) => `${70 + (count - 1 - i) * xStep},${240 - ((pt.lower - 400) / 400) * 200}`)
+                      .join(' ')
+                  }
+                  fill="url(#bandGrad)"
+                />
+              );
+            })()}
 
             {/* Expected Trajectory Line */}
-            {baseline?.expected_band && (
-              <polyline
-                fill="none"
-                stroke="#1B4D3E"
-                strokeWidth="3"
-                strokeDasharray="4 4"
-                points={baseline.expected_band
-                  .map((pt, i) => `${70 + i * 45},${240 - ((pt.expected - 400) / 400) * 200}`)
-                  .join(' ')}
-              />
-            )}
+            {baseline?.expected_band && (() => {
+              const count = baseline.expected_band.length;
+              const xStep = count > 1 ? 590 / (count - 1) : 45;
+              return (
+                <polyline
+                  fill="none"
+                  stroke="#1B4D3E"
+                  strokeWidth="3"
+                  strokeDasharray="4 4"
+                  points={baseline.expected_band
+                    .map((pt, i) => `${70 + i * xStep},${240 - ((pt.expected - 400) / 400) * 200}`)
+                    .join(' ')}
+                />
+              );
+            })()}
 
             {/* Observed Session Points */}
             {baseline?.observed_points?.map((pt, i) => {
-              const x = 70 + i * 45;
+              const count = baseline.observed_points.length;
+              const xStep = count > 1 ? 590 / (count - 1) : 45;
+              const x = 70 + i * xStep;
               const y = 240 - ((pt.observed - 400) / 400) * 200;
               const isHovered = selectedHoverPoint?.session === pt.session;
               return (
@@ -559,11 +575,10 @@ _Note: Neuro-Play provides cognitive exercises and personal longitudinal trend m
                       type="button"
                       key={k}
                       onClick={() => setMemKind(k)}
-                      className={`py-2 px-3 rounded-lg text-xs font-bold border capitalize transition-all ${
-                        memKind === k
+                      className={`py-2 px-3 rounded-lg text-xs font-bold border capitalize transition-all ${memKind === k
                           ? 'bg-elder-primary text-white border-elder-primary'
                           : 'bg-gray-50 text-elder-muted border-gray-200 hover:bg-gray-100'
-                      }`}
+                        }`}
                     >
                       {k === 'person' ? '👤 Person' : k === 'place' ? '🏡 Place' : '📅 Routine Task'}
                     </button>
