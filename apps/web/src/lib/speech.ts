@@ -21,6 +21,9 @@ export function speakText(text: string, langCode: string = 'en'): Promise<void> 
     const langMap: Record<string, string> = {
       en: 'en-IN',
       hi: 'hi-IN',
+      kn: 'kn-IN',
+      ta: 'ta-IN',
+      te: 'te-IN',
       as: 'as-IN',
       lus: 'en-IN' // fallback for Mizo if native TTS is missing
     };

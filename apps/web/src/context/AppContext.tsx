@@ -26,7 +26,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const savedLang = localStorage.getItem('neuro_language') as LanguageCode;
-      if (savedLang && ['en', 'hi', 'as', 'lus'].includes(savedLang)) {
+      if (savedLang && ['en', 'hi', 'kn', 'ta', 'te', 'as', 'lus'].includes(savedLang)) {
         setLanguageState(savedLang);
       }
       const savedConsent = localStorage.getItem('neuro_consent_granted');

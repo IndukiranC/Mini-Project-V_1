@@ -5,7 +5,7 @@ import { Header } from '@/components/common/Header';
 
 export const metadata: Metadata = {
   title: 'Neuro-Play | AI-Based Cognitive & Memory Companion',
-  description: 'Elderly-first cognitive gaming and family memory assistant for North East India.',
+  description: 'Elderly-first cognitive gaming, longitudinal baseline tracking, and family memory assistant.',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

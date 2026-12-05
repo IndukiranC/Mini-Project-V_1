@@ -15,24 +15,34 @@ from sklearn.model_selection import cross_val_score, StratifiedKFold
 from packages.ml.simulator import simulate_user_trajectory, ARCHETYPES
 
 MODEL_OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "trained_model.json")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
+
+def _discover_local_dataset() -> Optional[str]:
+    if not os.path.isdir(DATA_DIR):
+        return None
+    for fname in sorted(os.listdir(DATA_DIR)):
+        if fname.lower().endswith((".csv", ".xls", ".xlsx", ".json", ".parquet")):
+            return os.path.join(DATA_DIR, fname)
+    return None
 
 def load_or_generate_dataset(data_path: Optional[str] = None) -> pd.DataFrame:
     """
-    Load dataset from path if provided; otherwise synthesize a benchmark cohort
-    of 500 users across 6 archetypes.
+    Load dataset from explicit path or packages/ml/data/ if present;
+    otherwise synthesize a benchmark cohort of 500 users across 6 archetypes.
     """
-    if data_path and os.path.exists(data_path):
-        print(f"Loading external dataset from {data_path}...")
-        if data_path.endswith(".csv"):
-            df = pd.read_csv(data_path)
-        elif data_path.endswith((".xls", ".xlsx")):
-            df = pd.read_excel(data_path)
-        elif data_path.endswith(".json"):
-            df = pd.read_json(data_path)
-        elif data_path.endswith(".parquet"):
-            df = pd.read_parquet(data_path)
+    resolved_path = data_path or _discover_local_dataset()
+    if resolved_path and os.path.exists(resolved_path):
+        print(f"Loading external dataset from {resolved_path}...")
+        if resolved_path.endswith(".csv"):
+            df = pd.read_csv(resolved_path)
+        elif resolved_path.endswith((".xls", ".xlsx")):
+            df = pd.read_excel(resolved_path)
+        elif resolved_path.endswith(".json"):
+            df = pd.read_json(resolved_path)
+        elif resolved_path.endswith(".parquet"):
+            df = pd.read_parquet(resolved_path)
         else:
-            raise ValueError(f"Unsupported dataset format: {data_path}")
+            raise ValueError(f"Unsupported dataset format: {resolved_path}")
         print(f"Loaded {len(df)} records with columns: {list(df.columns)}")
         return df
 

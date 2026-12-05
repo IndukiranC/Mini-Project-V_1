@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Neuro-Play",
-    "subtitle": "Cognitive Engagement & Memory Companion for North East India",
+    "subtitle": "Cognitive Engagement & Memory Companion",
     "offline_badge": "Offline Mode (Saved locally)",
     "online_badge": "Synced"
   },
@@ -25,6 +25,9 @@
     "subheading": "Please select the language you are most comfortable with",
     "en": "English",
     "hi": "हिन्दी (Hindi)",
+    "kn": "ಕನ್ನಡ (Kannada)",
+    "ta": "தமிழ் (Tamil)",
+    "te": "తెలుగు (Telugu)",
     "as": "অসমীয়া (Assamese)",
     "lus": "Mizo ṭawng (Mizo)"
   },
@@ -55,15 +58,15 @@
   },
   "games": {
     "title": "Neuro-Play Cognitive Games",
-    "subtitle": "Relaxing, familiar brain exercises with North Eastern heritage.",
+    "subtitle": "Relaxing, familiar brain exercises designed for everyday comfort.",
     "pairs_title": "Pair Matching",
-    "pairs_desc": "Flip cards to match local cultural treasures (tea leaves, Bihu dhol, Puanchei).",
+    "pairs_desc": "Flip cards to match familiar cultural treasures (flowers, musical instruments, tea).",
     "gonogo_title": "Target Tap",
-    "gonogo_desc": "Tap when you see the fresh tea leaf; pause when you see a stone.",
+    "gonogo_desc": "Tap when you see the fresh green leaf; pause when you see a stone.",
     "sequence_title": "Sequence Recall",
     "sequence_desc": "Follow the gentle pattern of glowing lights and repeat the melody.",
     "sorting_title": "Category Sorting",
-    "sorting_desc": "Sort cultural symbols by color, shape, or meaning with flexible thinking.",
+    "sorting_desc": "Sort familiar symbols by color, shape, or meaning with flexible thinking.",
     "pause_save": "Pause & Save",
     "matches_found": "Pairs matched",
     "well_done_game": "Wonderful job! Every play strengthens mind and spirit.",

@@ -86,8 +86,8 @@ export default function ElderHomePage() {
 
         {/* Tile 4: Cherished Places (Reminiscence) */}
         <IconTile
-          title="Cherished Places (মোৰ ঠাইসমূহ)"
-          description="Peaceful reminiscence of ancestral tea gardens, Brahmaputra valley, and cultural heritage."
+          title="Cherished Places"
+          description="Peaceful reminiscence of family homes, gardens, festivals, and favorite journeys."
           icon={<Compass className="w-10 h-10 md:w-12 md:h-12" />}
           accentColor="#15803D"
           onClick={() => {
